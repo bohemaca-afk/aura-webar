@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Аура — Богема, Черкаси</title>
+<meta name="description" content="Інтерактивний WebAR-досвід кав'ярні Богема. Оживіть духа Аура просто у вашому браузері.">
+<meta name="theme-color" content="#071b15">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== Екран 1: Стартова сторінка ===== -->
+  <section id="screen-landing" class="screen active">
+    <button id="btn-mute" class="icon-btn mute-btn" aria-label="Звук">🔊</button>
+    <div class="portal-emblem">
+      <svg viewBox="0 0 200 200">
+        <circle class="ring-outer" cx="100" cy="100" r="92" fill="none" stroke="#c9a24b" stroke-width="1" stroke-dasharray="2 10"/>
+        <circle class="ring-inner" cx="100" cy="100" r="72" fill="none" stroke="#f2d98a" stroke-width="1" stroke-opacity="0.55"/>
+        <g class="ring-inner">
+          <path d="M100 40 L106 96 L160 100 L106 104 L100 160 L94 104 L40 100 L94 96 Z" fill="#f2d98a" opacity="0.5"/>
+        </g>
+        <circle class="ring-core" cx="100" cy="100" r="30" fill="url(#g1)"/>
+        <defs>
+          <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f2d98a"/>
+            <stop offset="60%" stop-color="#c9a24b"/>
+            <stop offset="100%" stop-color="#0d3a2c" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+    <h1 class="brand">АУРА</h1>
+    <p class="tagline">Дух кав'ярні «Богема» прокидається за вашим столом — наведіть камеру, і мить стане магією</p>
+    <div class="cta-group">
+      <button id="btn-ar" class="btn btn-primary">
+        <span>✨ Оживити Ауру</span>
+        <span class="btn-sub">AR-камера</span>
+      </button>
+      <button id="btn-salon" class="btn btn-ghost">
+        <span>🔮 Увійти в 3D Салон</span>
+        <span class="btn-sub">Вільний огляд</span>
+      </button>
+    </div>
+    <p class="hint">Богема · Черкаси</p>
+  </section>
+
+  <!-- ===== Екран 2: Дозвіл камери ===== -->
+  <section id="screen-permission" class="screen">
+    <div class="glass-panel">
+      <h2>Потрібен доступ до камери</h2>
+      <p id="permission-text">Дозвольте камеру, щоб Аура змогла матеріалізуватись прямо за вашим столом.</p>
+      <button id="btn-grant-permission" class="btn btn-primary" style="width:100%">Дозволити камеру</button>
+      <div id="permission-denied-help" class="hidden" style="margin-top:1.4rem;">
+        <p>Доступ заблоковано. Натисніть на іконку замка 🔒 (або значок камери) у верхній частині екрана браузера, оберіть «Дозволити», а тоді спробуйте ще раз.</p>
+        <button id="btn-retry-permission" class="btn btn-ghost" style="width:100%">Спробувати ще раз</button>
+      </div>
+      <button id="btn-permission-skip" class="btn btn-ghost" style="width:100%;margin-top:.8rem;">Перейти у 3D Салон без камери</button>
+    </div>
+  </section>
+
+  <!-- ===== Екран 3: Завантаження ===== -->
+  <section id="screen-loading" class="screen">
+    <div class="spinner"></div>
+    <p id="loading-status">Пробудження духу…</p>
+  </section>
+
+  <!-- ===== Екран 4: AR / 3D досвід ===== -->
+  <section id="screen-experience" class="screen">
+    <video id="camera-feed" autoplay playsinline muted></video>
+    <canvas id="three-canvas"></canvas>
+    <div class="hud">
+      <div class="hud-top">
+        <span class="hud-brand">BOHEMA</span>
+        <div class="hud-icons">
+          <button id="btn-hud-mute" class="icon-btn" aria-label="Звук">🔊</button>
+          <button id="btn-selfie" class="icon-btn" aria-label="Селфі-режим">📷</button>
+        </div>
+      </div>
+      <div id="dialogue-box" class="dialogue-box hidden">
+        <p id="dialogue-text"></p>
+      </div>
+    </div>
+
+    <div id="selfie-overlay" class="selfie-overlay hidden">
+      <div class="selfie-frame">
+        <span class="selfie-caption">БОГЕМА · ЧЕРКАСИ · @bohema_cafe</span>
+      </div>
+      <p class="selfie-instruction">Зробіть скріншот екрана вашого телефону 📸</p>
+      <button id="btn-selfie-back" class="btn btn-ghost">Назад до Аури</button>
+    </div>
+  </section>
+
+  <!-- ===== Модальні вікна ===== -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-panel" id="modal-panel"></div>
+  </div>
+
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
